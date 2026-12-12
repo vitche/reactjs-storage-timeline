@@ -16,7 +16,7 @@ const TimelinesComponent = ({setStep, timeLines, getTimeLine}: PropsType) => {
               className={"back-button"}
               onClick={() => setStep((prev) => prev - 1)}
             />
-            <div className="widget-title">Time lines</div>
+            <div className="widget-title">Timelines</div>
           </div>
           <div className="timelines-cont">
             {timeLines.map((entry, key) => (

@@ -123,7 +123,7 @@ const StorageTimelineWidget = ({ className, timeoutMs = 60000 }) => {
     const getListTimeLines = (schema) => __awaiter(void 0, void 0, void 0, function* () {
         if (!api || !schema || loading)
             return;
-        const res = yield run(`Loading time lines of ${schema}…`, (signal) => api.listTimeLines(schema, signal));
+        const res = yield run(`Loading the timelines of ${schema}…`, (signal) => api.listTimeLines(schema, signal));
         if (!res)
             return;
         setCurrentSchema(schema);
@@ -133,7 +133,7 @@ const StorageTimelineWidget = ({ className, timeoutMs = 60000 }) => {
     const getTimeLine = (timeLine_1, ...args_1) => __awaiter(void 0, [timeLine_1, ...args_1], void 0, function* (timeLine, format = "string") {
         if (!api || !currentSchema || !timeLine || loading)
             return;
-        const res = yield run(`Loading values of ${timeLine}…`, (signal) => api.getTimeLine(currentSchema, timeLine, format, signal));
+        const res = yield run(`Loading the values of ${timeLine}…`, (signal) => api.getTimeLine(currentSchema, timeLine, format, signal));
         if (!res)
             return;
         setCurrentTimeLine(timeLine);

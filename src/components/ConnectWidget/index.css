@@ -1,6 +1,6 @@
 /*
  * Dark Operations Dashboard Identity (dark-noticeable-brandbook).
- * Rule: dark surfaces + glowing analytical colors.
+ * Rule: dark surfaces + glowing analytical colours.
  * Tokens are scoped to the widget so they don't leak into the host app.
  */
 .main-widget {
@@ -15,7 +15,7 @@
     --st-text-primary: #E6EDF3;
     --st-text-secondary: #8AA0B3;
 
-    /* Signal colors */
+    /* Signal colours */
     --st-signal-primary: #00D4FF;   /* Neon Cyan: live data, links, active */
     --st-signal-secondary: #2A6CFF; /* Electric Blue: selected states */
     --st-signal-ai: #FF2DA6;        /* Magenta Pulse */
@@ -39,7 +39,9 @@
     min-width: 300px;
     max-width: 500px;
     color: var(--st-text-primary);
-    font-family: var(--st-font-sans);
+    /* Dashboards: JetBrains Mono Regular */
+    font-family: var(--st-font-mono);
+    font-weight: 400;
     font-size: 14px;
     background: linear-gradient(180deg, var(--st-deep-night) 0%, var(--st-graphite) 100%);
     border: 1px solid var(--st-fog-blue);
@@ -53,8 +55,9 @@
     box-sizing: inherit;
 }
 
-/* Headings: SemiBold, tracking +1% */
+/* Headings: Inter SemiBold, tracking +1% */
 .main-widget .widget-title {
+    font-family: var(--st-font-sans);
     font-weight: 600;
     letter-spacing: 0.01em;
     color: var(--st-text-primary);
@@ -99,7 +102,7 @@
     scrollbar-color: var(--st-fog-blue) transparent;
 }
 
-/* Icons: thin line, monochrome base, colored hover */
+/* Icons: thin line, monochrome base, coloured hover */
 .back-button {
     cursor: pointer;
     color: var(--st-text-secondary);
@@ -111,7 +114,7 @@
     filter: drop-shadow(0 0 4px var(--st-signal-primary));
 }
 
-/* List items: panel cards with hover layer and selected glow */
+/* List items: panel cards, Fog Blue hover layer, Electric Blue selected state */
 .schema-element {
     padding: 8px 10px;
     border-radius: var(--st-radius);
@@ -125,12 +128,11 @@
 
 .schema-element:hover {
     background-color: var(--st-fog-blue);
-    border-color: var(--st-signal-secondary);
 }
 
 .schema-element:active {
-    border-color: var(--st-signal-primary);
-    box-shadow: 0 0 8px var(--st-signal-primary);
+    border-color: var(--st-signal-secondary);
+    box-shadow: 0 0 8px var(--st-signal-secondary);
 }
 
 /* Data values: Mono Medium */
@@ -218,7 +220,7 @@
     opacity: 0.6;
 }
 
-/* Alerts: dark background with colored edge */
+/* Alerts: dark background with coloured edge */
 .widget-alert {
     width: 100%;
     margin-top: 15px;

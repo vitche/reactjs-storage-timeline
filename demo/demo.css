@@ -1,0 +1,19 @@
+/*
+ * Demo page in the Dark Operations Dashboard style:
+ * no pure white background; a dark gradient from Deep Night to Graphite Black.
+ */
+html {
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    color: #E6EDF3;
+    background: linear-gradient(180deg, #0B1116 0%, #121A22 100%) fixed;
+}

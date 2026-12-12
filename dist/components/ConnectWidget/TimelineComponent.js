@@ -55,7 +55,7 @@ const TimelineComponent = ({ setStep, timeLine, values }) => {
                 " ",
                 values.length === 1 ? 'value' : 'values')),
         react_1.default.createElement("div", { className: "timelines-cont" },
-            values.length === 0 && react_1.default.createElement("div", { className: "data-empty" }, "This time line has no values."),
+            values.length === 0 && react_1.default.createElement("div", { className: "data-empty" }, "This timeline has no values."),
             values.slice(0, shown).map((entry, key) => (react_1.default.createElement("div", { className: "data-row", key: key },
                 react_1.default.createElement("span", { className: "data-time", title: String(entry.time) }, (0, formatTime_1.formatTime)(entry.time)),
                 react_1.default.createElement("span", { className: "data-value" }, displayValue(entry.value))))),

@@ -35,7 +35,7 @@ const TimelineComponent = ({setStep, timeLine, values}: PropsType) => {
             </div>
           </div>
           <div className="timelines-cont">
-            {values.length === 0 && <div className="data-empty">This time line has no values.</div>}
+            {values.length === 0 && <div className="data-empty">This timeline has no values.</div>}
             {values.slice(0, shown).map((entry, key) => (
               <div className="data-row" key={key}>
                 <span className="data-time" title={String(entry.time)}>{formatTime(entry.time)}</span>

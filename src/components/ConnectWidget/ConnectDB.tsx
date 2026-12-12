@@ -12,7 +12,7 @@ const ConnectDB = ({urlDb, setUrlDb, getSchema}: PropsType) => {
           <div className="widget-title">Connect to your database</div>
           <div className="connect-row">
             <input
-              placeholder="enter url address"
+              placeholder="Enter the database URL"
               type="text"
               value={urlDb}
               onChange={(e) => setUrlDb(e.target.value)}

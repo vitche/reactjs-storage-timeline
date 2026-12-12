@@ -9,7 +9,7 @@ import "./index.css";
 
 interface PropsType {
   className?: string | undefined
-  /** How long a request may take before it is cancelled, in milliseconds. Default: 60 000. */
+  /** How long a request may take before it is cancelled, in milliseconds. Default: 60,000. */
   timeoutMs?: number
 }
 
@@ -91,7 +91,7 @@ const StorageTimelineWidget = ({ className, timeoutMs = 60000 }: PropsType) => {
 
   const getListTimeLines = async (schema: string) => {
     if (!api || !schema || loading) return;
-    const res = await run(`Loading time lines of ${schema}…`, (signal) =>
+    const res = await run(`Loading the timelines of ${schema}…`, (signal) =>
       api.listTimeLines(schema, signal)
     );
     if (!res) return;
@@ -102,7 +102,7 @@ const StorageTimelineWidget = ({ className, timeoutMs = 60000 }: PropsType) => {
 
   const getTimeLine = async (timeLine: string, format: string = "string") => {
     if (!api || !currentSchema || !timeLine || loading) return;
-    const res = await run(`Loading values of ${timeLine}…`, (signal) =>
+    const res = await run(`Loading the values of ${timeLine}…`, (signal) =>
       api.getTimeLine(currentSchema, timeLine, format, signal)
     );
     if (!res) return;
