@@ -1,10 +1,36 @@
-:root {
-    --modal-bg: #F8F8F8;
-    --modal-buttons-bg: #9A9FB5 ;
-    --modal-text-bg: #485171;
-}
-
+/*
+ * Dark Operations Dashboard Identity (dark-noticeable-brandbook).
+ * Rule: dark surfaces + glowing analytical colors.
+ * Tokens are scoped to the widget so they don't leak into the host app.
+ */
 .main-widget {
+    /* Background palette */
+    --st-deep-night: #0B1116;     /* primary UI background */
+    --st-graphite: #121A22;       /* panels / cards */
+    --st-cold-steel: #1C2733;     /* secondary containers */
+    --st-fog-blue: #243645;       /* hover / subtle layers, borders */
+    --st-grid: #1F2D3A;
+
+    /* Text */
+    --st-text-primary: #E6EDF3;
+    --st-text-secondary: #8AA0B3;
+
+    /* Signal colors */
+    --st-signal-primary: #00D4FF;   /* Neon Cyan: live data, links, active */
+    --st-signal-secondary: #2A6CFF; /* Electric Blue: selected states */
+    --st-signal-ai: #FF2DA6;        /* Magenta Pulse */
+    --st-signal-warning: #FF9C2E;   /* Amber Signal */
+    --st-signal-complex: #7A4DFF;   /* Deep Purple */
+    --st-signal-critical: #FF3B3B;  /* Alert Red */
+
+    /* Typography */
+    --st-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --st-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --st-panel-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    --st-radius: 8px;
+
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -12,9 +38,40 @@
     padding: 20px;
     min-width: 300px;
     max-width: 500px;
-    background-color: var(--modal-bg);
+    color: var(--st-text-primary);
+    font-family: var(--st-font-sans);
+    font-size: 14px;
+    background: linear-gradient(180deg, var(--st-deep-night) 0%, var(--st-graphite) 100%);
+    border: 1px solid var(--st-fog-blue);
     border-radius: 10px;
+    box-shadow: var(--st-panel-shadow);
 }
+
+.main-widget *,
+.main-widget *::before,
+.main-widget *::after {
+    box-sizing: inherit;
+}
+
+/* Headings: SemiBold, tracking +1% */
+.main-widget .widget-title {
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--st-text-primary);
+}
+
+.connect-cont {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.connect-row {
+    display: flex;
+    gap: 10px;
+}
+
 .components-header {
     display: flex;
     flex-direction: row;
@@ -25,44 +82,210 @@
     margin-bottom: 20px;
 }
 
-.schemas-cont {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    
-}
-
-.back-button {
-    cursor: pointer;
-}
-
-.schema-element {
-    padding: 5px;
-    border-radius: 8px;
-    cursor: pointer;
-    color: white;
-    background-color: var(--modal-buttons-bg);
-}
-.timelines-cont {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    max-height: 500px;
-    overflow-y: auto;
-}
-
 .widget-cont {
     width: 100%;
 }
 
+.schemas-cont,
+.timelines-cont {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
 
-button {
-    width: 70px;
+.timelines-cont {
+    max-height: 500px;
+    overflow-y: auto;
+    scrollbar-color: var(--st-fog-blue) transparent;
+}
+
+/* Icons: thin line, monochrome base, colored hover */
+.back-button {
     cursor: pointer;
-    background-color: var(--modal-buttons-bg);
-    color: white;
-    height: 20px;
+    color: var(--st-text-secondary);
+    transition: color 0.15s ease, filter 0.15s ease;
+}
+
+.back-button:hover {
+    color: var(--st-signal-primary);
+    filter: drop-shadow(0 0 4px var(--st-signal-primary));
+}
+
+/* List items: panel cards with hover layer and selected glow */
+.schema-element {
+    padding: 8px 10px;
+    border-radius: var(--st-radius);
+    cursor: pointer;
+    color: var(--st-text-primary);
+    font-family: var(--st-font-mono);
+    background-color: var(--st-graphite);
+    border: 1px solid var(--st-fog-blue);
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.schema-element:hover {
+    background-color: var(--st-fog-blue);
+    border-color: var(--st-signal-secondary);
+}
+
+.schema-element:active {
+    border-color: var(--st-signal-primary);
+    box-shadow: 0 0 8px var(--st-signal-primary);
+}
+
+/* Data values: Mono Medium */
+.data-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 10px;
+    background-color: var(--st-cold-steel);
+    border-radius: var(--st-radius);
+}
+
+.data-label {
+    color: var(--st-text-secondary);
+}
+
+.data-value {
+    font-family: var(--st-font-mono);
+    font-weight: 500;
+    color: var(--st-signal-primary);
+    text-shadow: 0 0 8px rgba(0, 212, 255, 0.5);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.data-time {
+    font-family: var(--st-font-mono);
+    font-size: 12px;
+    color: var(--st-text-secondary);
+}
+
+.data-empty {
+    padding: 8px 10px;
+    color: var(--st-text-secondary);
+}
+
+.widget-count {
+    margin-left: auto;
+    white-space: nowrap;
+    font-size: 12px;
+    color: var(--st-text-secondary);
+}
+
+/* Loading: status row with a spinning ring and a cancel action */
+.widget-loading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 15px;
+    padding: 8px 12px;
+    background: var(--st-graphite);
+    border-left: 4px solid var(--st-signal-primary);
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.widget-loading-text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--st-text-secondary);
+}
+
+.widget-spinner {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--st-fog-blue);
+    border-top-color: var(--st-signal-primary);
+    border-radius: 50%;
+    animation: st-spin 0.8s linear infinite;
+}
+
+@keyframes st-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .widget-spinner { animation-duration: 3s; }
+}
+
+.main-widget[aria-busy="true"] .schema-element {
+    cursor: progress;
+    opacity: 0.6;
+}
+
+/* Alerts: dark background with colored edge */
+.widget-alert {
+    width: 100%;
+    margin-top: 15px;
+    padding: 8px 12px;
+    background: var(--st-graphite);
+    border-left: 4px solid var(--st-signal-critical);
+    border-radius: 4px;
+    color: var(--st-text-primary);
+    font-family: var(--st-font-mono);
+    font-size: 12px;
+}
+
+.main-widget input {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    padding: 0 10px;
+    color: var(--st-text-primary);
+    font-family: var(--st-font-mono);
+    background-color: var(--st-cold-steel);
+    border: 1px solid var(--st-fog-blue);
+    border-radius: var(--st-radius);
     outline: none;
+}
+
+.main-widget input::placeholder {
+    color: var(--st-text-secondary);
+}
+
+.main-widget input:focus {
+    border-color: var(--st-signal-primary);
+    box-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+}
+
+.main-widget button {
+    height: 32px;
+    padding: 0 14px;
+    cursor: pointer;
+    font-family: var(--st-font-sans);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--st-deep-night);
+    background-color: var(--st-signal-primary);
     border: none;
-    border-radius: 5px;
+    border-radius: var(--st-radius);
+    outline: none;
+    transition: box-shadow 0.15s ease;
+}
+
+.main-widget button:hover,
+.main-widget button:focus-visible {
+    box-shadow: 0 0 8px var(--st-signal-primary);
+}
+
+/* Secondary buttons: outlined, for Cancel and Show more */
+.main-widget .widget-secondary-button {
+    color: var(--st-signal-primary);
+    background-color: transparent;
+    border: 1px solid var(--st-fog-blue);
+}
+
+.main-widget .widget-secondary-button:hover,
+.main-widget .widget-secondary-button:focus-visible {
+    border-color: var(--st-signal-primary);
+}
+
+.main-widget .show-more {
+    flex: none;
+    margin-top: 5px;
 }

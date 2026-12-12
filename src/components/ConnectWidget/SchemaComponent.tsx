@@ -9,13 +9,13 @@ interface PropsType {
 
 const SchemaComponent = ({schemas, setStep, getListTimeLines}:PropsType) => {
   return (
-    <div className="">
+    <div className="widget-cont">
           <div className="components-header">
             <BackArrow
               className={"back-button"}
               onClick={() => setStep((prev) => prev - 1)}
             />
-            <div>Database schemas</div>
+            <div className="widget-title">Database schemas</div>
           </div>
           <div className="schemas-cont">
             {schemas.map((entry, key) => (

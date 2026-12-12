@@ -10,22 +10,26 @@
     }
   },
   "scripts": {
+    "dev": "vite --config demo/vite.config.mts",
     "clean": "rimraf dist/",
     "copy-files": "copyfiles -u 1 src/**/*.html src/**/*.css dist/",
     "build": "yarn clean && tsc && yarn copy-files"
-},
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "@types/react": "^18.2.64",
+    "@types/react-dom": "^18",
+    "@vitejs/plugin-react": "^6.3.1",
     "copyfiles": "^2.4.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "rimraf": "^5.0.5",
     "ts-loader": "^9.5.1",
     "tsc": "^2.0.4",
-    "typescript": "^5.4.5"
+    "typescript": "^5.4.5",
+    "vite": "^8.4.2"
   },
   "peerDependencies": {
     "react": "*",

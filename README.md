@@ -69,6 +69,27 @@ The `Connected Schema Widget` displays the list of all timelines in the schema. 
 - **IN-FUTURE**. It is possible to display additional chart plugins, which display the time series data. One plugin is already available, which displays biological activity data.
 - **IN-FUTURE**. It is possible to apply the `In-Browser Aggregate Computation` to the time series data.
 
+## Running the demo
+The `demo/` folder contains a small page that renders the `StorageTimelineWidget` straight from `src/`, so you can see and try the widget while working on it.
+
+```bash
+yarn install   # install dependencies
+yarn dev       # start the demo at http://localhost:5173/
+```
+
+Changes made in `src/` are hot-reloaded in the browser. To try the widget, enter a database URL (e.g. https://europe-west1-hype-dev.cloudfunctions.net/storage-timeline) and click `Connect`.
+
+The widget works with both kinds of `Storage.Timeline` servers and detects which one it is connected to:
+- a cloud function, where every request goes to the entered URL (e.g. https://europe-west1-hype-dev.cloudfunctions.net/storage-timeline);
+- a standalone `Storage.Timeline` node with `/storage/list`, `/schema/list` and `/timeline/all/...` end-points (e.g. https://34.44.158.214:82/). If the node uses a self-signed certificate, open its URL in the browser once and accept the certificate before connecting.
+
+The demo is used only for development: it is not part of the build output and is not published to npm.
+
+## Building the library
+```bash
+yarn build     # compiles src/ into dist/ and copies the CSS files
+```
+
 ## The components diagram
 Below is the project's components diagram:
 ![./components.png](./components.png)

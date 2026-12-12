@@ -19,8 +19,8 @@ const BackArrow = ({className, stroke, onClick}: PropsType) => {
     >
       <path
         d="M11 6L5 12M5 12L11 18M5 12H19"
-        stroke="#000000"
-        strokeWidth="2"
+        stroke={stroke ?? "currentColor"}
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />

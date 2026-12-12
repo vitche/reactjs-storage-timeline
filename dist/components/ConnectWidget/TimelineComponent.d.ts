@@ -1,8 +1,9 @@
 import React from 'react';
-import { SelectedTime } from './ConnectWidget';
+import { TimelineValue } from './api';
 interface PropsType {
     setStep: React.Dispatch<React.SetStateAction<number>>;
-    selectedTime: SelectedTime;
+    timeLine: string;
+    values: TimelineValue[];
 }
-declare const TimelineComponent: ({ setStep, selectedTime }: PropsType) => React.JSX.Element;
+declare const TimelineComponent: ({ setStep, timeLine, values }: PropsType) => React.JSX.Element;
 export default TimelineComponent;

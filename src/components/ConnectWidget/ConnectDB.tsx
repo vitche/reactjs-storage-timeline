@@ -8,9 +8,9 @@ interface PropsType {
 
 const ConnectDB = ({urlDb, setUrlDb, getSchema}: PropsType) => {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-          <div>Connect to your databese </div>
-          <div style={{ display: "flex", gap: "10px" }}>
+    <div className="connect-cont">
+          <div className="widget-title">Connect to your database</div>
+          <div className="connect-row">
             <input
               placeholder="enter url address"
               type="text"

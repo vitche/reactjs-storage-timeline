@@ -1,12 +1,9 @@
 import React from "react";
 import "./index.css";
-export interface SelectedTime {
-    timeLine: string;
-    time: string;
-    value: any;
-}
 interface PropsType {
     className?: string | undefined;
+    /** How long a request may take before it is cancelled, in milliseconds. Default: 60 000. */
+    timeoutMs?: number;
 }
-declare const StorageTimelineWidget: ({ className }: PropsType) => React.JSX.Element;
+declare const StorageTimelineWidget: ({ className, timeoutMs }: PropsType) => React.JSX.Element;
 export default StorageTimelineWidget;
